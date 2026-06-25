@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ *
+ *  DoggoDex tokens
+ *  Semantic shadcn variables are expressed in HSL so the UI primitives
+ *  stay drop-in compatible, while the brand "feel" lives in raw vars.
+ * ------------------------------------------------------------------ */
+@layer base {
+  :root {
+    --background: 43 47% 95%;        /* #F8F4EA cream */
+    --foreground: 0 0% 12%;          /* #1E1E1E ink */
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 12%;
+    --popover: 43 47% 97%;
+    --popover-foreground: 0 0% 12%;
+
+    --primary: 34 79% 57%;           /* #E89F3D amber */
+    --primary-foreground: 0 0% 12%;
+
+    --secondary: 220 82% 65%;        /* #5B8DEF sky */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 43 30% 88%;
+    --muted-foreground: 0 0% 35%;
+
+    --accent: 220 82% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 4 74% 56%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 13%;              /* #222 */
+    --input: 0 0% 13%;
+    --ring: 34 79% 57%;
+
+    --radius: 1.1rem;
+
+    --shadow-ink: #222222;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    /* Subtle paper grain so the cream never looks flat / "AI gradient". */
+    background-image: radial-gradient(
+        circle at 1px 1px,
+        rgba(34, 34, 34, 0.05) 1px,
+        transparent 0
+      ),
+      radial-gradient(circle at 50% 0%, rgba(232, 159, 61, 0.12), transparent 55%);
+    background-size: 22px 22px, 100% 720px;
+    background-repeat: repeat, no-repeat;
+    min-height: 100dvh;
+  }
+
+  ::selection {
+    background: #e89f3d;
+    color: #1e1e1e;
+  }
+
+  /* Chunky, on-brand focus ring for keyboard users. */
+  :focus-visible {
+    outline: 3px solid #5b8def;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* Custom scrollbar (desktop) */
+  @media (pointer: fine) {
+    ::-webkit-scrollbar {
+      width: 14px;
+      height: 14px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #efe7d3;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #e89f3d;
+      border: 3px solid #efe7d3;
+      border-radius: 999px;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ *  Reusable "handcrafted" utilities
+ * ------------------------------------------------------------------ */
+@layer components {
+  /* The core toy panel: thick ink border + hard offset shadow. */
+  .toy-panel {
+    @apply rounded-toy border-3 border-outline bg-card shadow-toy;
+  }
+
+  .toy-press {
+    @apply transition-[transform,box-shadow] duration-150 ease-out;
+  }
+  .toy-press:hover {
+    @apply -translate-x-[2px] -translate-y-[2px] shadow-toy-lg;
+  }
+  .toy-press:active {
+    @apply translate-x-[2px] translate-y-[2px] shadow-toy-sm;
+  }
+
+  /* Pixel/eyebrow label */
+  .eyebrow {
+    @apply font-pixel text-[0.62rem] uppercase tracking-[0.18em] text-ink/70;
+  }
+
+  /* Sticker chip */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border-3 border-outline bg-cream px-3 py-1 text-sm font-bold;
+  }
+
+  /* Animated gradient title */
+  .title-shimmer {
+    background: linear-gradient(90deg, #1e1e1e, #c97f22, #1e1e1e);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    @apply animate-shimmer-text;
+  }
+
+  /* Dotted "ticket" divider */
+  .dashed-rule {
+    background-image: repeating-linear-gradient(
+      90deg,
+      #222 0 10px,
+      transparent 10px 20px
+    );
+    height: 3px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .[perspective\:1000px] {
+    perspective: 1000px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  /* Holographic foil — shifts with a CSS variable the card sets on pointer move. */
+  .holo-foil {
+    background: radial-gradient(
+        130% 80% at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.45),
+        rgba(255, 255, 255, 0) 45%
+      ),
+      conic-gradient(
+        from 210deg at var(--mx, 50%) var(--my, 50%),
+        #ff9a9e,
+        #fad0c4,
+        #a1c4fd,
+        #c2e9fb,
+        #d4fc79,
+        #fbc2eb,
+        #ff9a9e
+      );
+    mix-blend-mode: color-dodge;
+  }
+}
+
+/* Respect reduced motion globally. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
